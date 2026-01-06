@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Sistem Pakar ISPA</title>
+
+<!-- CHART JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+}
+
+header {
+    background: #1e88e5;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 25%;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chart-section {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+th {
+    background: #1e88e5;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Dashboard Sistem Pakar ISPA</h1>
+    <p>Ringkasan Data Penyakit & Gejala ISPA</p>
+</header>
+
+<section class="cards">
+    <div class="card">
+        <h2>12</h2>
+        <p>Total Penyakit ISPA</p>
+    </div>
+    <div class="card">
+        <h2>32</h2>
+        <p>Total Gejala ISPA</p>
+    </div>
+    <div class="card">
+        <h2>10</h2>
+        <p>Gejala Terbanyak (Pneumonia)</p>
+    </div>
+</section>
+
+<section class="chart-section">
+    <h2>Jumlah Gejala per Penyakit</h2>
+    <canvas id="chartPenyakit"></canvas>
+</section>
+
+<section>
+    <h2 style="text-align:center">Data Penyakit ISPA</h2>
+    <table>
+        <tr><th>Kode</th><th>Nama Penyakit</th></tr>
+        <tr><td>P001</td><td>Sinusitis</td></tr>
+        <tr><td>P002</td><td>Tonsilitis</td></tr>
+        <tr><td>P003</td><td>Faringitis</td></tr>
+        <tr><td>P004</td><td>Laringitis</td></tr>
+        <tr><td>P005</td><td>Bronkitis</td></tr>
+        <tr><td>P006</td><td>Bronkiolitis</td></tr>
+        <tr><td>P007</td><td>Pneumonia</td></tr>
+        <tr><td>P008</td><td>Pleuritis</td></tr>
+        <tr><td>P009</td><td>Epiglotitis</td></tr>
+        <tr><td>P010</td><td>Common Cold</td></tr>
+        <tr><td>P011</td><td>Influenza Like Illness</td></tr>
+        <tr><td>P012</td><td>Pertusis</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2 style="text-align:center">Contoh Rule IF–THEN ISPA</h2>
+    <table>
+        <tr>
+            <th>IF (Gejala)</th>
+            <th>THEN (Penyakit)</th>
+        </tr>
+        <tr>
+            <td>Demam AND Batuk AND Sesak Napas</td>
+            <td>Pneumonia</td>
+        </tr>
+        <tr>
+            <td>Sakit Tenggorokan AND Suara Serak</td>
+            <td>Laringitis</td>
+        </tr>
+    </table>
+</section>
+
+<script>
+const ctx = document.getElementById('chartPenyakit');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            'Sinusitis','Tonsilitis','Faringitis','Laringitis',
+            'Bronkitis','Bronkiolitis','Pneumonia',
+            'Pleuritis','Epiglotitis','Common Cold',
+            'ILI','Pertusis'
+        ],
+        datasets: [{
+            label: 'Jumlah Gejala',
+            data: [9,6,5,5,8,7,10,6,7,6,7,6],
+            backgroundColor: '#42a5f5'
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
